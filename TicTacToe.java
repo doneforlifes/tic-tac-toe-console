@@ -10,6 +10,12 @@ class TicTacToe {
         return slot;
     }
 
+    public static int[] convertSlotToIndex(int slot) {
+        int row = (slot - 1) / 3;
+        int col = (slot - 1) % 3;
+        return new int[]{row, col};
+    }
+
     public static void main(String[] args) {
 
         char[][] board = new char[3][3];
@@ -46,7 +52,12 @@ class TicTacToe {
         System.out.println("Player Symbol: " + playerSymbol);
         System.out.println("Computer Symbol: " + computerSymbol);
 
-        int userSlot = getUserInput();
-        System.out.println("You selected slot: " + userSlot);
+        int slot = getUserInput();
+
+        int[] position = convertSlotToIndex(slot);
+        int row = position[0];
+        int col = position[1];
+
+        System.out.println("Row: " + row + ", Column: " + col);
     }
 }
