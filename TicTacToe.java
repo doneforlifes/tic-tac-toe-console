@@ -16,12 +16,8 @@ class TicTacToe {
     }
 
     public static boolean isValidMove(char[][] board, int row, int col) {
-        if (row < 0 || row > 2 || col < 0 || col > 2) {
-            return false;
-        }
-        if (board[row][col] != '-') {
-            return false;
-        }
+        if (row < 0 || row > 2 || col < 0 || col > 2) return false;
+        if (board[row][col] != '-') return false;
         return true;
     }
 
@@ -35,6 +31,23 @@ class TicTacToe {
                 System.out.print(board[i][j] + " ");
             }
             System.out.println();
+        }
+    }
+
+    public static void computerMove(char[][] board, char computerSymbol) {
+        Random random = new Random();
+
+        while (true) {
+            int slot = random.nextInt(9) + 1;
+            int[] pos = convertSlotToIndex(slot);
+            int row = pos[0];
+            int col = pos[1];
+
+            if (isValidMove(board, row, col)) {
+                placeMove(board, row, col, computerSymbol);
+                System.out.println("Computer chose slot: " + slot);
+                break;
+            }
         }
     }
 
@@ -55,28 +68,31 @@ class TicTacToe {
 
         char playerSymbol;
         char computerSymbol;
+        boolean playerTurn;
 
         if (toss == 0) {
             playerSymbol = 'X';
             computerSymbol = 'O';
+            playerTurn = true;
             System.out.println("Player starts with X");
         } else {
             playerSymbol = 'O';
             computerSymbol = 'X';
+            playerTurn = false;
             System.out.println("Computer starts with X");
         }
 
-        int slot = getUserInput();
+        if (playerTurn) {
+            int slot = getUserInput();
+            int[] pos = convertSlotToIndex(slot);
 
-        int[] pos = convertSlotToIndex(slot);
-        int row = pos[0];
-        int col = pos[1];
-
-        if (isValidMove(board, row, col)) {
-            placeMove(board, row, col, playerSymbol);
-            System.out.println("Move placed successfully!");
+            if (isValidMove(board, pos[0], pos[1])) {
+                placeMove(board, pos[0], pos[1], playerSymbol);
+            } else {
+                System.out.println("Invalid move");
+            }
         } else {
-            System.out.println("Invalid move");
+            computerMove(board, computerSymbol);
         }
 
         printBoard(board);
